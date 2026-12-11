@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "nba-win-predictor"
+version = "0.1.0"
+description = "NBA pregame and in-game forecasts with PostgreSQL"
+requires-python = ">=3.11,<3.15"
+dependencies = ["numpy>=1.26,<3", "pandas>=2.2,<4", "scikit-learn>=1.5,<2", "requests>=2.32,<3", "psycopg[binary]>=3.2,<4", "python-dotenv>=1,<2", "streamlit>=1.42,<2", "plotly>=5.24,<7", "joblib>=1.4,<2"]
+[project.optional-dependencies]
+dev = ["pytest>=8,<10"]
+[project.scripts]
+nba-predictor = "nba_predictor.cli:main"
+[tool.setuptools.packages.find]
+where = ["src"]
+[tool.pytest.ini_options]
+pythonpath = ["src"]
